@@ -549,6 +549,11 @@ class TextEditorApp(App):
         pass
 
 
+def main() -> None:
+    """Entry point for the `termpad` console script."""
+    app = TextEditorApp()
+    app.run()
+
+
 if __name__ == "__main__":
-  app = TextEditorApp()
-  app.run() 
+    main()

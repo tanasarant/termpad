@@ -1,0 +1,79 @@
+# pyproject.toml — TermPad packaging configuration
+#
+# After this file is in place, install TermPad in editable mode from the
+# project root:
+#
+#     pip install --user -e .
+#
+# Then the `termpad` (English UI) and `termpad-thai` (Thai UI) commands
+# become available on your PATH. Because the install is editable (-e),
+# any edit you make to termpad.py / termpad_thai.py takes effect the next
+# time you run `termpad` — no reinstall needed.
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "termpad"
+version = "0.1.0"
+description = "Single-file terminal text editor with Markdown preview, built on Textual."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "TermPad contributors" },
+]
+keywords = [
+    "tui",
+    "textual",
+    "markdown",
+    "editor",
+    "terminal",
+    "clipboard",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Editors",
+    "Topic :: Utilities",
+]
+dependencies = [
+    # TermPad is tested against textual 8.2.8. We allow minor/patch updates
+    # within the 8.x series but pin the major version, because the code
+    # relies on a few internal APIs. See SPEC.md §11 for migration notes.
+    "textual>=8.2.0,<9.0.0",
+    # Cross-application clipboard integration. Linux users also need
+    # xclip / xsel (X11) or wl-clipboard (Wayland) installed via apt.
+    "pyperclip>=1.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/YOUR_USERNAME/termpad"
+Issues = "https://github.com/YOUR_USERNAME/termpad/issues"
+Changelog = "https://github.com/YOUR_USERNAME/termpad/blob/main/SPEC.md#10-versioning--changelog"
+
+# Two console scripts:
+#   - `termpad`       → English UI (default, international audience)
+#   - `termpad-thai`  → Thai UI (locale variant)
+# Both commands share the same dependencies and the same underlying
+# EditorTextArea widget — only the UI strings differ.
+[project.scripts]
+termpad = "termpad:main"
+termpad-thai = "termpad_thai:main"
+
+# Tell setuptools we're shipping two top-level .py files (flat layout,
+# no package directory). This is what makes `from termpad import
+# EditorTextArea` work after `pip install -e .`.
+[tool.setuptools]
+py-modules = ["termpad", "termpad_thai"]
